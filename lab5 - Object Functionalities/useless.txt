@@ -1,0 +1,12 @@
+The behaviour of the set is not very useful because it doesn't really provide that much 
+information about the set. Particualry, it just tells us the set and what values are in 
+it, it doesnt go into any more detail, such as how many times each value occurs in the set 
+or how many total values are in the set.
+Additionally, and more importantly, the original order of the sets elements is lost - the 
+values can be presented in any order regardless of their place in the set.
+
+However, declaring the hashCode and compare methods in ObjectContainer and implementing
+them so that the comparison works on the contained object values fixes a bit of this:
+The set now recognises duplicate values. Before, a 1 and a 1 wouldve been considered 
+unique from the other. Now they're recognised as being equal. It also prevents the storing
+of duplicates as hashset now checks a values uniqueness where before it didn't.
